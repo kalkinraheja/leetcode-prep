@@ -14,9 +14,18 @@ vector<int> twoSum(vector<int>& nums, int target) {
             return{target - nums[j], j};
         }
         // seen(nums(i)) = i
-        seen[nums[j], j];
+        // correct hash map logic
+        seen[nums[j]] = j;
     }
     // return 0;
 
     return {};   // no pair found
+}
+
+int main(){
+    vector<int> nums = {2,7,11,15};
+    int target = 9;
+    vector<int> result = twoSum(nums, target);
+    for (int x : result) cout << x << " ";
+    cout << endl;
 }
