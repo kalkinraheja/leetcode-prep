@@ -4,18 +4,18 @@
 using namespace std;
 
 vector<int> twoSum(vector<int>& nums, int target) {
-    // your code goes here
     unordered_map<int, int> seen;
+    int n = seen.size();
     // for int i in len(nums)
-    for (int j =0; j< (int)nums.size(); j++){
-        // if seen(target - nums[i]){
-        if (seen.count(target - nums[j])){
-            // return (seen(nums(i)), i)}
-            return{seen[target - nums[j]], j};
+
+    for (int i =0; i< n; i++){
+        int complement = target - nums[i];
+        if (seen.count(complement)){
+            return{seen[complement], i};
         }
         // seen(nums(i)) = i
         // correct hash map logic
-        seen[nums[j]] = j;
+        seen[nums[i]] = i;
     }
     // return 0;
 
