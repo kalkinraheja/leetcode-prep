@@ -11,7 +11,7 @@ vector<int> twoSum(vector<int>& nums, int target) {
         // if seen(target - nums[i]){
         if (seen.count(target - nums[j])){
             // return (seen(nums(i)), i)}
-            return{target - nums[j], j};
+            return{seen[target - nums[j]], j};
         }
         // seen(nums(i)) = i
         // correct hash map logic
